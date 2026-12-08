@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon Derby — 5v5 soccer in the rain</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #060a13;
+    min-height: 100%;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+  #game {
+    width: min(1280px, 96vw, calc((100vh - 64px) * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #0a1120;
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+    display: block;
+  }
+  .bar {
+    width: min(1280px, 96vw, calc((100vh - 64px) * 16 / 9));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+  .bar span { white-space: nowrap; }
+  #pause { color: #fbbf24; font-weight: 600; }
+  kbd {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: #e2e8f0;
+    font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div class="bar">
+  <span><kbd>WASD</kbd> move &nbsp; <kbd>SPACE</kbd> hold to charge, release to shoot &nbsp; <kbd>X</kbd> pass &nbsp; <kbd>SHIFT</kbd> sprint</span>
+  <span id="pause"></span>
+  <span id="mute">Sound: on (M)</span>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
